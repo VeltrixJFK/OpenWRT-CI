@@ -169,8 +169,21 @@ jobs:
         run: |
           cd ./wrt/
 
+          # Add Honk feed
+          cat >> feeds.conf.default <<'EOF'
+          src-git honk https://github.com/kenzok8/openwrt-honk
+          src-git small https://github.com/kenzok8/small
+          EOF
+
+          # Update all feeds
           ./scripts/feeds update -a
+
+          # Install standard packages
           ./scripts/feeds install -a
+
+          # Install Honk packages and Geo data
+          ./scripts/feeds install -a -p honk
+          ./scripts/feeds install -a -p small
 
       - name: Custom Packages
         run: |
